@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education - Nur Athirah | IMD318</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ==========================================
+           MATCHED BOLD GEORGIA ITALIC LOWERCASE HEADER TITLE ("my education ✦")
+           ========================================== */
+        .clean-edu-heading {
+            font-family: 'Georgia', 'Times New Roman', serif !important;
+            font-style: italic !important;
+            font-weight: 700 !important;
+            text-transform: lowercase !important;
+            letter-spacing: 0.02em;
+            line-height: 1.15;
+            padding: 6px 10px 4px;
+        }
+
+        .edu-title-star {
+            font-style: normal;
+            margin-left: 5px;
+        }
+
+        /* ==========================================
+           EDUCATION EDITORIAL GRID (INLINE IN EDUCATION.HTML)
+           ========================================== */
+        .edu-editorial-board {
+            max-width: 980px;
+            margin: 0 auto;
+            background-color: var(--oat-sheet);
+            border: 1.5px solid var(--oat-border);
+            box-shadow: 0 10px 24px rgba(36, 9, 11, 0.16);
+            overflow: hidden;
+        }
+
+        .edu-editorial-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr 1fr;
+            min-height: 520px;
+        }
+
+        /* Background Kiri: Gambar + Tajuk Besar + Teks Bawah */
+        .edu-side-left {
+            position: relative;
+            background-color: var(--blood-deep);
+            color: var(--oat-ivory);
+            padding: 28px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .edu-side-left img.edu-bg-photo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.42;
+            border: none;
+            z-index: 0;
+        }
+
+        .edu-left-title {
+            position: relative;
+            z-index: 2;
+            margin: 0;
+            padding: 0;
+            border: none !important;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 2.65rem;
+            font-weight: 700;
+            line-height: 0.96;
+            letter-spacing: -0.02em;
+            color: var(--oat-ivory) !important;
+            text-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
+        }
+
+        .edu-left-caption {
+            position: relative;
+            z-index: 2;
+            margin: 0;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.72rem;
+            line-height: 1.45;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--oat-ivory);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Tengah: 4 Kotak (Kotak 1 = Gambar, Kotak 2-4 = Detail Sekolah) */
+        .edu-center-cards {
+            background-color: var(--oat-sheet);
+            padding: 24px 20px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .edu-photo-box {
+            background-color: var(--oat-ivory);
+            border: 1.5px solid var(--blood-main);
+            border-radius: 14px;
+            padding: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(36, 9, 11, 0.06);
+        }
+
+        .edu-photo-box img {
+            width: 100%;
+            height: 100%;
+            min-height: 185px;
+            object-fit: cover;
+            border-radius: 9px;
+            border: none;
+        }
+
+        .edu-school-card {
+            background-color: var(--oat-ivory);
+            border: 1.5px solid var(--blood-main);
+            border-radius: 14px;
+            padding: 16px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(36, 9, 11, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .edu-school-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(36, 9, 11, 0.14);
+        }
+
+        .edu-school-card h3 {
+            margin: 0 0 8px;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--blood-main);
+        }
+
+        .edu-school-card p {
+            margin: 0 0 8px;
+            font-family: 'Georgia', serif;
+            font-size: 0.77rem;
+            line-height: 1.4;
+            color: var(--ink-dark);
+        }
+
+        .edu-school-pill {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 6px 14px;
+            background-color: var(--oat-sheet);
+            border: 1.2px solid var(--blood-main);
+            border-radius: 999px;
+            font-family: 'Georgia', serif;
+            font-size: 0.74rem;
+            font-style: italic;
+            color: var(--blood-main);
+            text-decoration: none;
+        }
+
+        /* Background Kanan: Gambar Tegak */
+        .edu-side-right {
+            position: relative;
+            background-color: var(--blood-main);
+            overflow: hidden;
+        }
+
+        .edu-side-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: none;
+        }
+
+        /* Jalur Bawah */
+        .edu-bottom-ribbon {
+            background-color: var(--blood-accent);
+            color: var(--oat-ivory);
+            text-align: center;
+            padding: 12px 16px;
+            font-family: 'Snell Roundhand', 'Brush Script MT', 'Georgia', cursive;
+            font-style: italic;
+            font-size: 1.65rem;
+            letter-spacing: 0.03em;
+            border-top: 1px solid var(--oat-border);
+        }
+
+        /* ==========================================
+           ACADEMIC TIMELINE TABLE (MATCHED ZINE THEME)
+           ========================================== */
+        .edu-table-section {
+            max-width: 980px;
+            margin: 26px auto 0;
+            background-color: var(--oat-sheet);
+            border: 1.5px solid var(--oat-border);
+            border-radius: 16px;
+            padding: 24px 24px 26px;
+            box-shadow: 0 10px 24px rgba(36, 9, 11, 0.14);
+        }
+
+        .edu-table-header {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .edu-table-kicker {
+            margin: 0 0 4px;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--blood-accent);
+        }
+
+        .edu-table-title {
+            margin: 0;
+            border: none !important;
+            padding: 0 !important;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-style: italic;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--blood-main);
+        }
+
+        .edu-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1.5px solid var(--blood-main);
+        }
+
+        .edu-academic-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--oat-ivory);
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 0.88rem;
+            color: var(--ink-dark);
+        }
+
+        .edu-academic-table thead th {
+            background-color: var(--blood-main);
+            color: var(--oat-ivory);
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-align: left;
+            padding: 13px 16px;
+            border-bottom: 1.5px solid var(--blood-deep);
+        }
+
+        .edu-academic-table tbody tr {
+            border-bottom: 1px solid var(--oat-border);
+            transition: background-color 0.2s ease;
+        }
+
+        .edu-academic-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .edu-academic-table tbody tr:nth-child(even) {
+            background-color: var(--oat-sheet);
+        }
+
+        .edu-academic-table tbody tr:hover {
+            background-color: rgba(114, 14, 24, 0.06);
+        }
+
+        .edu-academic-table td {
+            padding: 14px 16px;
+            vertical-align: top;
+            line-height: 1.48;
+        }
+
+        .edu-year-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background-color: var(--oat-sheet);
+            border: 1.2px solid var(--blood-main);
+            border-radius: 999px;
+            font-style: italic;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--blood-main);
+            white-space: nowrap;
+        }
+
+        .edu-level-label {
+            display: block;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--blood-accent);
+            margin-bottom: 3px;
+        }
+
+        .edu-qual-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .edu-qual-chip {
+            display: inline-block;
+            padding: 3px 10px;
+            background-color: var(--blood-main);
+            color: var(--oat-ivory);
+            border-radius: 999px;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+
+        @media (max-width: 900px) {
+            .edu-editorial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .edu-side-left {
+                min-height: 230px;
+            }
+
+            .edu-side-right {
+                min-height: 220px;
+            }
+
+            .edu-center-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .edu-table-section {
+                padding: 18px 14px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="binder-header">
+        <div class="binder-title-wrap">
+            <p class="binder-kicker">personal zine &amp; notes</p>
+            <h1 class="binder-heading clean-edu-heading">my education <span class="edu-title-star" aria-hidden="true">&#10022;</span></h1>
+        </div>
+        <nav class="binder-tabs" aria-label="Portfolio Divider Tabs">
+            <a href="index.html" class="binder-tab">homepage</a>
+            <a href="biodata.html" class="binder-tab">biodata</a>
+            <a href="experience.html" class="binder-tab">experience</a>
+            <a href="education.html" class="binder-tab active">education</a>
+            <a href="family.html" class="binder-tab">family</a>
+            <a href="gallery.html" class="binder-tab">gallery</a>
+            <a href="contact.html" class="binder-tab">contact</a>
+        </nav>
+    </header>
+
+    <main class="binder-main">
+        <section class="edu-editorial-board" aria-label="Education Timeline Grid">
+            <div class="edu-editorial-grid">
+
+                <!-- BACKGROUND KIRI -->
+                <div class="edu-side-left">
+                    <img src="images/burge.jpg" alt="Left Background" class="edu-bg-photo">
+                    <h2 class="edu-left-title">my<br>education</h2>
+                    <p class="edu-left-caption">
+                        STEPPING THROUGH EVERY CHAPTER OF LEARNING, FROM EARLY SCHOOL DAYS TO UNIVERSITY LIFE.
+                    </p>
+                </div>
+
+                <!-- 4 KOTAK TENGAH: KOTAK 1 GAMBAR, KOTAK 2-4 DETAIL SEKOLAH -->
+                <div class="edu-center-cards">
+                    <!-- Kotak 1: Gambar -->
+                    <div class="edu-photo-box">
+                        <img src="images/skpp 16 (1).JPG" alt="School Memory">
+                    </div>
+
+                    <!-- Kotak 2: Detail Sekolah Rendah -->
+                    <article class="edu-school-card">
+                        <div>
+                            <h3>PRIMARY SCHOOL</h3>
+                            <p><strong>Sekolah Kebangsaan Putrajaya Presint 16 (1)</strong></p>
+                            <p>Completed primary education alongside UPKK, UPSR, and UPSRA.</p>
+                        </div>
+                        <span class="edu-school-pill">2013 &ndash; 2018</span>
+                    </article>
+
+                    <!-- Kotak 3: Detail Sekolah Menengah -->
+                    <article class="edu-school-card">
+                        <div>
+                            <h3>SECONDARY SCHOOL</h3>
+                            <p><strong>Sekolah Menengah Kebangsaan Dato' Abu Bakar Baginda</strong></p>
+                            <p>Completed secondary school education and sat for SPM.</p>
+                        </div>
+                        <span class="edu-school-pill">2019 &ndash; 2024</span>
+                    </article>
+
+                    <!-- Kotak 4: Detail Universiti / Diploma -->
+                    <article class="edu-school-card">
+                        <div>
+                            <h3>UNIVERSITY / DIPLOMA</h3>
+                            <p><strong>UiTM Segamat &bull; Diploma</strong></p>
+                            <p>Pursuing Diploma in Information Management (IMD318) at UiTM Cawangan Johor, Kampus Segamat.</p>
+                        </div>
+                        <span class="edu-school-pill">2024 &ndash; 2027</span>
+                    </article>
+                </div>
+
+                <!-- BACKGROUND KANAN -->
+                <div class="edu-side-right">
+                    <img src="images/lily.jpg" alt="Right Background">
+                </div>
+
+            </div>
+
+            <!-- JALUR BAWAH -->
+            <div class="edu-bottom-ribbon">
+                Chapters of Growth &amp; Learning
+            </div>
+        </section>
+
+        <!-- JADUAL REKOD PENDIDIKAN (UNTUK KRITERIA TABLES IMD318) -->
+        <section class="edu-table-section" aria-label="Academic Qualifications Summary Table">
+            <div class="edu-table-header">
+                <p class="edu-table-kicker">academic record &amp; milestones</p>
+                <h2 class="edu-table-title">education summary table &#10022;</h2>
+            </div>
+
+            <div class="edu-table-wrap">
+                <table class="edu-academic-table">
+                    <thead>
+                        <tr>
+                            <th>Tahun</th>
+                            <th>Peringkat</th>
+                            <th>Institusi Pendidikan</th>
+                            <th>Taraf / Kelayakan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="edu-year-badge">2013 &ndash; 2018</span></td>
+                            <td><span class="edu-level-label">Sekolah Rendah</span></td>
+                            <td><strong>Sekolah Kebangsaan Putrajaya Presint 16 (1)</strong></td>
+                            <td>
+                                <div class="edu-qual-tags">
+                                    <span class="edu-qual-chip">UPKK</span>
+                                    <span class="edu-qual-chip">UPSR</span>
+                                    <span class="edu-qual-chip">UPSRA</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="edu-year-badge">2019 &ndash; 2024</span></td>
+                            <td><span class="edu-level-label">Sekolah Menengah</span></td>
+                            <td><strong>Sekolah Menengah Kebangsaan Dato' Abu Bakar Baginda</strong></td>
+                            <td>
+                                <div class="edu-qual-tags">
+                                    <span class="edu-qual-chip">SPM</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="edu-year-badge">2024 &ndash; 2027</span></td>
+                            <td><span class="edu-level-label">Universiti</span></td>
+                            <td><strong>Universiti Teknologi MARA (UiTM) Segamat</strong></td>
+                            <td>
+                                <div class="edu-qual-tags">
+                                    <span class="edu-qual-chip">Sijil Pengajian Diploma</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Nur Athirah binti Yusof. All Rights Reserved. Created by Tyra | IMD318</p>
+    </footer>
+
+</body>
+</html>
